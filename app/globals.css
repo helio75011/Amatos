@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Identité visuelle AMATOS (la même que le pitch) */
+@theme {
+  --color-vert-fonce: #1b4332; /* titres, boutons principaux, bandeaux */
+  --color-vert-moyen: #2d6a4f; /* sur-titres, liens */
+  --color-vert-clair: #52b788; /* accents décoratifs : trop clair pour du texte sur fond clair */
+  --color-vert-pale: #d8f3dc; /* texte secondaire sur le bandeau vert foncé */
+  --color-carte: #e3f1e8; /* fond des cartes */
+  --color-fond: #f7faf8; /* fond de page */
+  --color-encre: #1b1b1b; /* texte */
+  /* Texte secondaire : #6B7F75 légèrement assombri pour atteindre le contraste AA (4,5:1). */
+  --color-gris-vert: #56695f;
+}
+
+@layer base {
+  /* Focus clavier bien visible sur tous les liens et boutons */
+  :focus-visible {
+    outline: 3px solid var(--color-vert-moyen);
+    outline-offset: 3px;
+  }
+
+  .sur-fond-fonce :focus-visible {
+    outline-color: #ffffff;
+  }
+}
