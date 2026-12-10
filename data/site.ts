@@ -12,9 +12,9 @@ export const RESEAUX = {
   discord: "", // ex. "https://discord.gg/xxxx"
 };
 
-// TODO : photo de l'en-tête (facultatif). Dépose-la dans public/, par exemple
-// public/accueil.jpg, et écris "/accueil.jpg". Vide : une illustration s'affiche.
-export const IMAGE_ACCUEIL = "";
+// TODO : photo de l'en-tête, à côté du titre. C'est celle de la maquette, marquée « à remplacer » :
+// dépose la vôtre dans public/ (par exemple public/accueil.jpg) et écris son chemin ici.
+export const IMAGE_ACCUEIL = "/accueil.jpg";
 
 /** Vrai si EMAIL_EQUIPE contient une vraie adresse. */
 export const emailRenseigne = EMAIL_EQUIPE.includes("@");

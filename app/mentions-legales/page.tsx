@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { conteneur, lienTexte } from "@/components/styles";
+import { conteneur, lienTexte, titrePage } from "@/components/styles";
 import { EMAIL_EQUIPE, emailRenseigne } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/mentions-legales" },
 };
 
-const titre2 = "scroll-mt-6 text-xl font-bold tracking-[-0.01em] text-encre";
+const titre2 = "scroll-mt-6 text-xl font-semibold text-encre";
 
 export default function MentionsLegales() {
   return (
     <article className={`${conteneur} pt-10 pb-16 sm:pt-14 sm:pb-24`}>
       <div className="max-w-2xl">
-        <h1 className="text-3xl font-bold tracking-[-0.02em] text-encre sm:text-4xl">
+        <h1 className={titrePage}>
           Mentions légales
         </h1>
 

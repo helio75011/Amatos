@@ -4,6 +4,7 @@
  * Pour ajouter une annonce : copie un bloc { … }, change les valeurs, enregistre.
  * Pour en retirer une : supprime son bloc. La grille en affiche 4 par ligne sur ordinateur.
  */
+import type { CadrageImage } from "@/components/Photo";
 
 export type Annonce = {
   /** Identifiant unique, sans espace ni accent. Il est envoyé à Tally (item=…). */
@@ -23,12 +24,14 @@ export type Annonce = {
    * Sans image, ou si le fichier est introuvable, l'image par défaut s'affiche.
    */
   image?: string;
+  /** "contenir" pour montrer toute la photo (objet détouré, photo en hauteur…) */
+  cadrage?: CadrageImage;
 };
 
 /** Image affichée quand une annonce n'a pas de photo. */
 export const IMAGE_PAR_DEFAUT = "/annonces/defaut.svg";
 
-// TODO : remplacer par les vrais objets de l'équipe (ici, les exemples de la maquette)
+// TODO : remplacer par les vrais objets de l'équipe (ici, les exemples et les photos de la maquette)
 export const annonces: Annonce[] = [
   {
     id: "manuel-histoire-art",
@@ -37,7 +40,8 @@ export const annonces: Annonce[] = [
     prix: 18,
     lieu: "Paris",
     niveau: "Licence 2",
-    image: "/annonces/manuel-histoire-art.svg",
+    image: "/annonces/manuel-histoire-art.jpg",
+    cadrage: { gauche: -2.83, haut: -6.22, largeur: 100, hauteur: 123.37 },
   },
   {
     id: "tablette-graphique-a4",
@@ -47,17 +51,17 @@ export const annonces: Annonce[] = [
     unite: "/ mois",
     lieu: "Lyon",
     niveau: "Master 1",
-    image: "/annonces/tablette-graphique.svg",
+    image: "/annonces/tablette-graphique.png",
+    cadrage: "contenir",
   },
   {
     id: "kit-peinture",
     titre: "Kit de peinture complet",
-    type: "Location",
+    type: "Vente",
     prix: 9,
-    unite: "/ mois",
     lieu: "Lille",
     niveau: "Licence 1",
-    image: "/annonces/kit-peinture.svg",
+    image: "/annonces/kit-peinture.png",
   },
   {
     id: "carton-dessin-a2",
@@ -66,7 +70,7 @@ export const annonces: Annonce[] = [
     prix: 25,
     lieu: "Bordeaux",
     niveau: "Tous niveaux",
-    image: "/annonces/carton-dessin.svg",
+    image: "/annonces/carton-dessin.png",
   },
   {
     id: "micro-cravate",
@@ -75,7 +79,7 @@ export const annonces: Annonce[] = [
     prix: 10,
     lieu: "Nantes",
     niveau: "Licence 3",
-    image: "/annonces/micro-cravate.svg",
+    image: "/annonces/micro-cravate.jpg",
   },
   {
     id: "referentiel-pediatrie",
@@ -84,7 +88,8 @@ export const annonces: Annonce[] = [
     prix: 11,
     lieu: "Paris",
     niveau: "Licence 1",
-    image: "/annonces/referentiel-pediatrie.svg",
+    image: "/annonces/referentiel-pediatrie.jpg",
+    cadrage: "contenir",
   },
   {
     id: "dalloz-crfpa",
@@ -93,7 +98,8 @@ export const annonces: Annonce[] = [
     prix: 20,
     lieu: "Bordeaux",
     niveau: "Master 1",
-    image: "/annonces/dalloz-crfpa.svg",
+    image: "/annonces/dalloz-crfpa.jpg",
+    cadrage: "contenir",
   },
   {
     id: "camera-fx5",
@@ -103,6 +109,6 @@ export const annonces: Annonce[] = [
     unite: "/ mois",
     lieu: "Strasbourg",
     niveau: "Master 2",
-    image: "/annonces/camera-cinema.svg",
+    image: "/annonces/camera-cinema.png",
   },
 ];

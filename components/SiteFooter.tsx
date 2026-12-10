@@ -1,20 +1,36 @@
+import { Img } from "./Img";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { EMAIL_EQUIPE, emailRenseigne, RESEAUX } from "@/data/site";
-import { IconeReseau, NOMS_RESEAUX, type Reseau } from "./IconesReseaux";
-import { Logo } from "./Logo";
 import { TallyLink } from "./TallyLink";
 import { conteneur } from "./styles";
 
-// 24 px de haut : taille minimale d'une cible tactile (WCAG 2.2).
+// 25 px de haut tous les 31 px : au-dessus de la taille minimale d'une cible tactile (WCAG 2.2).
 const lien =
-  "flex w-fit items-center gap-2 py-1 text-[11px] leading-4 text-encre/75 hover:text-prune";
+  "flex w-fit items-center gap-3 py-0.5 text-sm leading-[1.5] text-encre decoration-from-font hover:underline";
 
-function Colonne({ titre, children }: { titre: string; children: ReactNode }) {
+const NOMS_RESEAUX = {
+  instagram: "Instagram",
+  tiktok: "TikTok",
+  whatsapp: "WhatsApp",
+  discord: "Discord",
+} as const;
+
+type Reseau = keyof typeof NOMS_RESEAUX;
+
+function Colonne({
+  titre,
+  espacement = "gap-1.5",
+  children,
+}: {
+  titre: string;
+  espacement?: string;
+  children: ReactNode;
+}) {
   return (
     <div>
-      <h2 className="text-[11px] leading-4 font-bold text-encre">{titre}</h2>
-      <ul role="list" className="mt-2">
+      <h2 className="text-sm leading-[1.5] font-semibold text-encre">{titre}</h2>
+      <ul role="list" className={`mt-3.5 flex flex-col ${espacement}`}>
         {children}
       </ul>
     </div>
@@ -22,15 +38,21 @@ function Colonne({ titre, children }: { titre: string; children: ReactNode }) {
 }
 
 export function SiteFooter() {
-  const reseaux = (Object.keys(RESEAUX) as Reseau[]).filter((nom) => RESEAUX[nom]);
+  const reseaux = (Object.keys(NOMS_RESEAUX) as Reseau[]).filter((nom) => RESEAUX[nom]);
 
   return (
-    <footer>
-      <div className={`${conteneur} pt-14 pb-6 lg:pt-[72px]`}>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[305px_199px_199px_199px_1fr] lg:gap-0">
+    <footer className="pt-12 pb-6">
+      <div className={conteneur}>
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))]">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <Logo taille="grande" />
-            <p className="mt-3 text-[11px] leading-[15px] text-encre">
+            <Img
+              src="/logo-pied.png"
+              alt="AMATOS"
+              width={168}
+              height={47}
+              className="h-[47px] w-[168px] object-cover"
+            />
+            <p className="mt-4 text-sm leading-[1.5] text-encre">
               Le matériel d’études,
               <br />
               pour les étudiants.
@@ -98,12 +120,25 @@ export function SiteFooter() {
             </li>
           </Colonne>
 
+          {/* La colonne n'apparaît que si au moins un lien est renseigné dans data/site.ts. */}
           {reseaux.length > 0 && (
-            <Colonne titre="Réseaux">
+            <Colonne titre="Réseaux" espacement="gap-[9px]">
               {reseaux.map((nom) => (
                 <li key={nom}>
-                  <a href={RESEAUX[nom]} target="_blank" rel="noopener noreferrer" className={lien}>
-                    <IconeReseau reseau={nom} className="size-3.5 shrink-0" />
+                  <a
+                    href={RESEAUX[nom]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group ${lien}`}
+                  >
+                    {/* Au survol, le logo passe en noir, comme dans la maquette. */}
+                    <Img
+                      src={`/reseaux/${nom}.svg`}
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="shrink-0 group-hover:brightness-0"
+                    />
                     {NOMS_RESEAUX[nom]}
                     <span className="sr-only"> (nouvel onglet)</span>
                   </a>
@@ -113,7 +148,7 @@ export function SiteFooter() {
           )}
         </div>
 
-        <p className="mt-12 border-t border-ligne pt-4 text-[11px] leading-4 text-gris-texte">
+        <p className="mt-10 border-t border-gris-90 pt-6 text-[13px] leading-[1.5] text-gris-46">
           © 2026 AMATOS · Tous droits réservés · Projet étudiant, Challenge Lean Startup
           MyDigitalSchool 2026
         </p>

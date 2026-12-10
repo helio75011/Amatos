@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { conteneur, lienTexte } from "@/components/styles";
+import { conteneur, lienTexte, titrePage } from "@/components/styles";
 import { EMAIL_EQUIPE, emailRenseigne } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function Donnees() {
   return (
     <article className={`${conteneur} pt-10 pb-16 sm:pt-14 sm:pb-24`}>
       <div className="max-w-2xl">
-        <h1 className="text-3xl font-bold tracking-[-0.02em] text-encre sm:text-4xl">
+        <h1 className={titrePage}>
           Utilisation des données
         </h1>
 
@@ -30,7 +30,7 @@ export default function Donnees() {
             Tu peux demander à tout moment à les consulter ou à les supprimer en écrivant à
             l’équipe.
           </p>
-          <p className="text-gris-texte">
+          <p className="text-texte-secondaire">
             Le formulaire est géré avec Tally. La mesure d’audience du site (Vercel Web Analytics)
             est anonyme et ne dépose aucun cookie.
           </p>

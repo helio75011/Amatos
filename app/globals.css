@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
+/* Polices : voir app/layout.tsx */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-texte), ui-sans-serif, system-ui, sans-serif;
+  --font-titre: var(--font-titres), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Couleurs de la maquette Figma « Maquette Amatos » */
 @theme {
-  --color-prune: #5f1a3b; /* logo, boutons, numéros des étapes */
-  --color-prune-fonce: #47122c; /* survol des boutons prune */
-  --color-fond: #fcfcf9; /* fond de page */
-  --color-encre: #0a0a0a; /* texte, contours des cartes, bandeau final */
-  --color-gris-texte: #4f4f4f; /* texte secondaire (contraste AA sur tous les fonds clairs) */
-  --color-ligne: #e6e5e0; /* filets de séparation */
-  --color-gris-bande: #f5f5f5; /* bande « Comment ça marche ? » */
-  --color-gris-vignette: #e5e5e5; /* fonds d'icônes et d'illustrations */
-  --color-vente: #97a8f4; /* badge « Vente » */
-  --color-location: #f5e8cc; /* badge « Location » */
-  --color-jaune: #e7ab00; /* étiquettes « Récupère près de chez toi » */
-  --color-panneau-clair: #e4dfdf;
-  --color-panneau-blanc: #f9f9f9;
-  --color-panneau-fonce: #605757;
+  --color-prune: #5d1739; /* logo, boutons, numéros des étapes */
+  --color-fond: #fdfcf9; /* fond de page (« creme2 ») */
+  --color-encre: #000000; /* texte, contours des cartes, bandeau final */
+  --color-texte-secondaire: #383522; /* sous-titre, lieux des annonces */
+  --color-gris-96: #f5f5f5; /* bande « Comment ça marche ? » */
+  --color-gris-90: #e5e5e5; /* filets, fonds des vignettes */
+  --color-gris-74: #bdbdbd; /* texte secondaire sur fond noir */
+  --color-gris-46: #737373; /* #757575 de la maquette, un peu foncé pour le contraste AA */
+  --color-vente: #98a8ef; /* badge « Vente » */
+  --color-location: #f5e8cd; /* badge « Location » */
+  --color-jaune: #f2c043; /* « chez toi » */
+  --color-olive: #d0d47f; /* « dans des lockers » */
+  --color-lilas: #d0b0d9; /* « remise en mains propres » */
 }
 
 @layer base {

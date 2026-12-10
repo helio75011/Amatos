@@ -1,15 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Figtree } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SrcTally } from "@/components/SrcTally";
 import "./globals.css";
 
-const inter = Inter({
+// La maquette utilise Sofia Pro (texte) et Normalidad Wide (titres), deux polices payantes.
+// En attendant leurs fichiers web (licence « web »), on utilise les polices libres les plus proches :
+// Figtree pour le texte, Mona Sans en largeur « expanded » pour les titres.
+const texte = Figtree({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-texte",
+});
+
+// Les titres n'utilisent qu'un réglage de Mona Sans (largeur 125 %, graisse 600) :
+// cette version figée, fournie par Google Fonts (caractères latins), pèse 21 Ko,
+// contre 96 Ko pour la police variable complète. C'est elle qui retardait la photo
+// d'accueil sur mobile. Licence : app/fonts/OFL-Mona-Sans.txt
+const titres = localFont({
+  src: "./fonts/mona-sans-125-600-latin.woff2",
+  weight: "600",
+  style: "normal",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "125%" }],
+  variable: "--font-titres",
 });
 
 const titre = "AMATOS · Besoin de matériel d’études ?";
@@ -37,12 +54,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fcfcf9",
+  themeColor: "#fdfcf9",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={`${texte.variable} ${titres.variable}`}>
       <body className="flex min-h-dvh flex-col bg-fond font-sans text-encre antialiased">
         <a
           href="#contenu"

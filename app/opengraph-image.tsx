@@ -13,6 +13,8 @@ export const contentType = "image/png";
 const polices = join(process.cwd(), "assets/fonts");
 const interMedium = await readFile(join(polices, "inter-latin-500-normal.woff"));
 const interExtraBold = await readFile(join(polices, "inter-latin-800-normal.woff"));
+// Logo de l'en-tête (397 × 108 px)
+const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), "public/logo.png"))).toString("base64")}`;
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -25,25 +27,14 @@ export default function OpenGraphImage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 90px 0 96px",
-          background: "#FCFCF9",
-          color: "#0A0A0A",
+          background: "#FDFCF9",
+          color: "#000000",
           fontFamily: "Inter",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "flex-start",
-              fontSize: 46,
-              fontWeight: 800,
-              letterSpacing: -1.8,
-              color: "#5F1A3B",
-            }}
-          >
-            amatos
-            <span style={{ fontSize: 28, marginLeft: 2 }}>*</span>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- rendu par next/og, pas par le navigateur */}
+          <img src={logo} alt="" width={221} height={60} />
           <div
             style={{
               display: "flex",
@@ -66,7 +57,7 @@ export default function OpenGraphImage() {
               fontSize: 30,
               fontWeight: 500,
               lineHeight: 1.35,
-              color: "#5C5C5C",
+              color: "#383522",
             }}
           >
             <span>Achetez ou louez livres et matériel d’études.</span>
@@ -74,7 +65,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
         <svg width="230" height="230" viewBox="0 0 64 64">
-          <g stroke="#5F1A3B" strokeWidth="7" strokeLinecap="round">
+          <g stroke="#5D1739" strokeWidth="7" strokeLinecap="round">
             <path d="M32 15v34" />
             <path d="m17.28 23.5 29.44 17" />
             <path d="m17.28 40.5 29.44-17" />

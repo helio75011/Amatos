@@ -1,7 +1,6 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { Search } from "lucide-react";
 import { cibleRechercheTally, normaliserSrc, SRC_PAR_DEFAUT } from "@/lib/tally";
 
 /**
@@ -29,7 +28,7 @@ export function RechercheTally({ className = "" }: { className?: string }) {
       method="get"
       target="_blank"
       onSubmit={transmettreSrc}
-      className={`flex h-[34px] items-center rounded-md border border-encre/10 bg-white ${className}`}
+      className={`flex h-11 items-center rounded-2xl bg-white shadow-[0_1px_4px_rgb(0_0_0/0.1)] ${className}`}
     >
       {champs.map(([nom, valeur]) => (
         <input key={nom} type="hidden" name={nom} value={valeur} />
@@ -39,14 +38,20 @@ export function RechercheTally({ className = "" }: { className?: string }) {
 
       <button
         type="submit"
-        className="flex h-full shrink-0 items-center rounded-l-md pr-2 pl-3 text-gris-texte hover:text-prune"
+        className="flex h-full shrink-0 items-center rounded-l-2xl pr-[13px] pl-5 focus-visible:outline-offset-0"
       >
-        <Search aria-hidden="true" className="size-4" strokeWidth={2} />
+        <span className="flex size-6 items-center justify-center">
+          {/* Icône SVG : rien à optimiser, une simple balise suffit (et évite d'envoyer le code d'image au navigateur) */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icones/recherche.svg" alt="" width={20} height={20} />
+        </span>
         <span className="sr-only">Lancer la recherche (nouvel onglet)</span>
       </button>
+      {/* Même texte que le texte d'exemple affiché, pour la commande vocale */}
       <label htmlFor="recherche" className="sr-only">
-        Rechercher du matériel
+        Rechercher un produit
       </label>
+      {/* 16 px sur mobile : en dessous, iOS zoome sur le champ quand on le touche. */}
       <input
         id="recherche"
         name="recherche"
@@ -55,7 +60,7 @@ export function RechercheTally({ className = "" }: { className?: string }) {
         autoComplete="off"
         maxLength={80}
         placeholder="Rechercher un produit"
-        className="h-full w-full min-w-0 rounded-r-md bg-transparent pr-3 text-xs text-encre placeholder:text-[#6b6b6b] focus-visible:outline-offset-0"
+        className="h-full w-full min-w-0 rounded-r-2xl bg-transparent pr-4 text-base leading-[1.5] text-encre placeholder:text-gris-46 focus-visible:outline-offset-0 lg:text-[15px]"
       />
     </form>
   );

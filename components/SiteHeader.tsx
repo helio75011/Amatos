@@ -1,5 +1,5 @@
+import { Img } from "./Img";
 import Link from "next/link";
-import { CircleHelp } from "lucide-react";
 import { specialitesMenu } from "@/data/categories";
 import { Logo } from "./Logo";
 import { RechercheTally } from "./RechercheTally";
@@ -8,42 +8,49 @@ import { boutonPrune, conteneur } from "./styles";
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-ligne">
+    <header className="border-b border-gris-90">
+      {/* Ordinateur : logo, recherche, puis le bouton et l'aide à droite.
+          Mobile : la recherche passe sur sa propre ligne. */}
       <div
-        className={`${conteneur} flex flex-wrap items-center gap-x-3 gap-y-3 pt-4 pb-1 lg:grid lg:grid-cols-[216px_220px_1fr] lg:justify-items-start lg:gap-0 lg:pt-[18px] lg:pb-[14px]`}
+        className={`${conteneur} flex flex-wrap items-center gap-x-1 gap-y-3 pt-4 pb-2 sm:gap-x-2 lg:min-h-20 lg:flex-nowrap lg:gap-x-0 lg:py-[18px]`}
       >
         <Logo />
-        <RechercheTally className="order-last w-full lg:order-none" />
-        <div className="ml-auto flex items-center gap-1 sm:gap-3 lg:gap-[18px] lg:justify-self-end">
+        <RechercheTally className="order-last w-full lg:order-none lg:ml-[179px] lg:w-[289px]" />
+        <div className="ml-auto flex items-center gap-1 sm:gap-2 lg:gap-[21px]">
           <TallyLink
             intent="proposer"
-            className={`${boutonPrune} h-10 px-3.5 text-[11px] min-[380px]:px-5 min-[380px]:text-xs lg:h-8 lg:px-[18px] lg:text-[11px]`}
+            className={`${boutonPrune} min-h-10 px-4 text-[13px] sm:min-h-11 sm:px-[23px] sm:text-sm`}
           >
-            Déposer une annonce
+            {/* Un seul bloc de texte : sinon le bouton (flex) supprime l'espace avant « une annonce » */}
+            <span>
+              Déposer<span className="max-[399px]:sr-only"> une annonce</span>
+            </span>
           </TallyLink>
+          {/* Zone cliquable de 44 px autour de l'icône de 22 px.
+              Grand écran : l'icône dépasse de 50 px à droite du contenu, comme sur la maquette. */}
           <Link
             href="/#comment-ca-marche"
-            className="flex size-10 items-center justify-center rounded-full text-encre hover:text-prune lg:size-8"
+            className="-mr-2.5 grid size-11 shrink-0 place-items-center rounded-full lg:-mr-[11px] min-[100rem]:-mr-[61px]"
           >
-            <CircleHelp aria-hidden="true" className="size-5" strokeWidth={1.75} />
+            <Img src="/icones/aide.svg" alt="" width={22} height={22} />
             <span className="sr-only">Comment ça marche&nbsp;?</span>
           </Link>
         </div>
       </div>
 
-      {/* Spécialités : défilement horizontal sur mobile, réparties sur toute la largeur sur ordinateur.
+      {/* Spécialités : défilement horizontal sur mobile, sur toute la largeur sur ordinateur.
           « relative » garde les textes masqués (sr-only) à l'intérieur de la zone qui défile. */}
-      <nav aria-label="Spécialités" className={conteneur}>
+      <nav aria-label="Spécialités">
         <ul
           role="list"
-          className="relative -mx-4 flex gap-x-6 overflow-x-auto px-4 py-1.5 sm:-mx-6 sm:px-6 lg:mx-0 lg:justify-between lg:overflow-visible lg:px-0 lg:py-0"
+          className={`${conteneur} relative flex gap-x-6 overflow-x-auto lg:h-[55px] lg:items-center lg:justify-between lg:overflow-visible min-[93rem]:justify-center min-[93rem]:gap-x-[70px]`}
         >
           {specialitesMenu.map(({ slug, libelle }) => (
             <li key={slug} className="shrink-0">
               <TallyLink
                 intent="louer"
                 params={{ categorie: slug }}
-                className="inline-block py-2.5 text-xs leading-5 font-medium text-encre/85 hover:text-prune"
+                className="inline-block border-b border-transparent py-2.5 text-[15px] leading-[1.5] text-encre transition-[border-color] hover:border-encre"
               >
                 {libelle}
               </TallyLink>
