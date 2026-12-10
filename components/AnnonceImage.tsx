@@ -15,7 +15,7 @@ export function AnnonceImage({ src, alt }: { src?: string; alt: string }) {
       // L'image par défaut ne montre pas l'objet : elle est décorative.
       alt={estParDefaut ? "" : alt}
       fill
-      sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw"
+      sizes="(min-width: 1024px) 252px, (min-width: 640px) 33vw, 50vw"
       className="object-cover"
       onError={() => setSource(IMAGE_PAR_DEFAUT)}
     />

@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Camera, Gift, ShieldCheck, Star, UserCheck } from "lucide-react";
 import { AnnonceCard } from "@/components/AnnonceCard";
-import { HeroIllustration } from "@/components/HeroIllustration";
+import { CarteCategorie } from "@/components/CarteCategorie";
+import { HeroVisuel } from "@/components/HeroVisuel";
 import { TallyLink } from "@/components/TallyLink";
-import {
-  boutonPrincipal,
-  boutonPrincipalInverse,
-  boutonSecondaire,
-  boutonSecondaireInverse,
-} from "@/components/boutons";
+import { boutonBlanc, conteneur, lienVoirTout } from "@/components/styles";
 import { annonces } from "@/data/annonces";
-import { OFFRE_LANCEMENT } from "@/data/site";
+import { specialites, typesDeMateriel } from "@/data/categories";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -19,193 +14,227 @@ export const metadata: Metadata = {
 
 const etapes = [
   {
-    titre: "Cherche ou dépose une annonce",
-    texte: "Trouve du matériel près de ton campus, ou propose le tien en 2 minutes.",
+    titre: "Recherche ou dépose une annonce",
+    lignes: ["Crée une annonce en 2 minutes", "ou filtre par spécialité."],
   },
   {
-    titre: "Réserve en toute confiance",
-    texte: "Prix à la journée, caution rendue au retour, état des lieux en photo.",
+    titre: "Échange",
+    lignes: ["Contacte la personne,", "choisis ton mode de livraison", "ou remise en main propre."],
   },
   {
-    titre: "Récupère et rends",
-    texte: "En main propre ou en point relais, puis laisse un avis.",
+    titre: "Vends ou loue",
+    lignes: ["Achète ou loue le matériel", "dont tu as besoin, sans intermédiaire."],
   },
 ];
 
-const garanties = [
-  {
-    Icone: ShieldCheck,
-    titre: "Caution",
-    texte: "Une caution protège le propriétaire et t’est rendue au retour du matériel.",
-  },
-  {
-    Icone: Camera,
-    titre: "État des lieux en photo",
-    texte: "Des photos au départ et au retour pour constater l’état du matériel.",
-  },
-  {
-    Icone: UserCheck,
-    titre: "Profils étudiants vérifiés",
-    texte: "Tu échanges uniquement avec des étudiants dont le profil a été vérifié.",
-  },
-  {
-    Icone: Star,
-    titre: "Avis après chaque location",
-    texte: "Chacun note l’autre après la location, pour que tu saches à qui tu as affaire.",
-  },
+const modesDeRetrait = [
+  { libelle: "chez toi", fond: "bg-panneau-clair" },
+  { libelle: "dans des lockers", fond: "bg-panneau-blanc" },
+  { libelle: "remise en mains propres", fond: "bg-panneau-fonce" },
 ];
 
-const conteneur = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
+const titreSection = "text-xl leading-7 font-extrabold text-encre lg:text-[22px]";
 
 function EnTeteSection({
   id,
-  surTitre,
   titre,
-  children,
+  voirTout,
 }: {
   id: string;
-  surTitre: string;
   titre: ReactNode;
-  children?: ReactNode;
+  voirTout?: ReactNode;
 }) {
   return (
-    <div className="max-w-2xl">
-      <p className="text-sm font-semibold tracking-wider text-vert-moyen uppercase">{surTitre}</p>
-      <h2
-        id={id}
-        className="mt-2 text-3xl font-bold tracking-tight text-balance text-vert-fonce sm:text-4xl"
-      >
+    <div className="flex items-end justify-between gap-6">
+      <h2 id={id} className={titreSection}>
         {titre}
       </h2>
-      {children}
+      {voirTout && <div className="shrink-0">{voirTout}</div>}
     </div>
+  );
+}
+
+function VoirTout({ libelle, precision }: { libelle: string; precision: string }) {
+  return (
+    <TallyLink intent="louer" className={lienVoirTout}>
+      {libelle}
+      <span className="sr-only"> : {precision}</span>
+    </TallyLink>
   );
 }
 
 export default function Accueil() {
   return (
     <>
-      {/* 1. En-tête */}
+      {/* En-tête de page */}
       <section
         aria-labelledby="titre-principal"
-        className={`${conteneur} grid items-center gap-12 pt-6 pb-16 sm:pt-10 lg:grid-cols-[1.25fr_0.75fr] lg:pt-14 lg:pb-24`}
+        className={`${conteneur} grid items-center gap-10 pt-10 pb-16 lg:grid-cols-[1fr_522px] lg:gap-9 lg:pt-9 lg:pb-26`}
       >
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full bg-carte px-3.5 py-1.5 text-sm font-medium text-vert-fonce">
-            <span aria-hidden="true" className="size-2 rounded-full bg-vert-clair" />
-            Projet en test · Île-de-France
-          </p>
           <h1
             id="titre-principal"
-            className="mt-5 text-4xl leading-[1.08] font-extrabold tracking-tight text-balance text-vert-fonce sm:text-5xl lg:text-6xl"
+            className="text-[36px] leading-[1.1] font-bold tracking-[-0.03em] text-encre sm:text-[42px]"
           >
-            Loue le matos de tes études au lieu de l’acheter
+            Besoin de <br />
+            matériel d’études&nbsp;?
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-gris-vert">
-            Caméras, tablettes graphiques, livres de médecine ou de droit… Loue, achète ou revends
-            ton matériel d’études entre étudiants, près de chez toi.
+          <p className="mt-4 text-[14.5px] leading-5 text-gris-texte">
+            Achetez ou louez livres et matériel d’études.
+            <br className="hidden sm:inline" /> Vendez ou louez ce que vous n’utilisez plus.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <TallyLink intent="louer" className={boutonPrincipal}>
-              Je veux louer ou acheter
+          <div className="mt-4 inline-flex max-w-full rounded-full border border-prune p-0.5">
+            <TallyLink
+              intent="louer"
+              params={{ profil: "etudiant" }}
+              className="flex min-h-9 items-center rounded-full bg-prune px-3.5 text-xs font-semibold text-white transition-[background-color] hover:bg-prune-fonce lg:min-h-[27px] lg:text-[11px]"
+            >
+              Je suis étudiant
             </TallyLink>
-            <TallyLink intent="proposer" className={boutonSecondaire}>
-              Je mets mon matériel en location
+            <TallyLink
+              intent="proposer"
+              params={{ profil: "non-etudiant" }}
+              className="flex min-h-9 items-center rounded-full px-3.5 text-xs font-semibold text-encre transition-[background-color] hover:bg-prune/10 lg:min-h-[27px] lg:text-[11px]"
+            >
+              Je ne suis pas étudiant
             </TallyLink>
           </div>
         </div>
-        <HeroIllustration />
+        <HeroVisuel />
       </section>
 
-      {/* 2. Disponible cette semaine (annonces : data/annonces.ts) */}
+      {/* Types de matériel (data/categories.ts) */}
+      <section aria-labelledby="titre-materiel" className={`${conteneur} pb-12`}>
+        <EnTeteSection
+          id="titre-materiel"
+          titre={<>De quel matos as-tu besoin pour ce semestre&nbsp;?</>}
+          voirTout={<VoirTout libelle="Voir tout" precision="tout le matériel" />}
+        />
+        <ul
+          role="list"
+          className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-5 lg:gap-y-[19px]"
+        >
+          {typesDeMateriel.map((categorie) => (
+            <CarteCategorie key={categorie.slug} categorie={categorie} haute />
+          ))}
+        </ul>
+      </section>
+
+      {/* Annonces (data/annonces.ts) */}
       <section
         id="annonces"
         aria-labelledby="titre-annonces"
-        className={`${conteneur} pb-16 sm:pb-24`}
+        className={`${conteneur} pb-[60px]`}
       >
-        <EnTeteSection id="titre-annonces" surTitre="Annonces" titre="Disponible cette semaine">
-          <p className="mt-3 text-lg text-gris-vert">
-            Clique sur «&nbsp;Je réserve&nbsp;»&nbsp;: l’équipe te recontacte pour organiser la
-            remise.
-          </p>
-        </EnTeteSection>
-        <ul role="list" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <EnTeteSection
+          id="titre-annonces"
+          titre="Annonces récentes"
+          voirTout={<VoirTout libelle="Tout voir" precision="toutes les annonces" />}
+        />
+        <ul
+          role="list"
+          className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6"
+        >
           {annonces.map((annonce) => (
             <AnnonceCard key={annonce.id} annonce={annonce} />
           ))}
         </ul>
       </section>
 
-      {/* 3. Comment ça marche ? */}
-      <section aria-labelledby="titre-etapes" className="bg-white">
-        <div className={`${conteneur} py-16 sm:py-24`}>
-          <EnTeteSection
-            id="titre-etapes"
-            surTitre="En 3 étapes"
-            titre={<>Comment ça marche&nbsp;?</>}
-          />
-          <ol role="list" className="mt-10 grid gap-5 md:grid-cols-3">
-            {etapes.map((etape, i) => (
-              <li key={etape.titre} className="rounded-2xl bg-carte p-6">
+      {/* Comment ça marche ? */}
+      <section id="comment-ca-marche" aria-labelledby="titre-etapes" className="bg-gris-bande">
+        <div className={`${conteneur} py-12`}>
+          <h2 id="titre-etapes" className={titreSection}>
+            Comment ça marche&nbsp;?
+          </h2>
+          <ol role="list" className="mt-6 grid gap-8 md:grid-cols-3 md:gap-9">
+            {etapes.map(({ titre, lignes }, i) => (
+              <li key={titre}>
                 <span
                   aria-hidden="true"
-                  className="flex size-10 items-center justify-center rounded-full bg-vert-fonce text-lg font-bold text-white"
+                  className="flex size-9 items-center justify-center rounded-full bg-prune text-[13px] font-semibold text-white"
                 >
                   {i + 1}
                 </span>
-                <h3 className="mt-4 text-lg font-semibold text-encre">
-                  <span className="sr-only">Étape {i + 1} : </span>
-                  {etape.titre}
+                <h3 className="mt-5 text-[15px] leading-5 font-bold text-encre">
+                  <span className="sr-only">Étape {i + 1}&nbsp;: </span>
+                  {titre}
                 </h3>
-                <p className="mt-2 text-gris-vert">{etape.texte}</p>
+                <p className="mt-1.5 text-xs leading-[17px] text-gris-texte">
+                  {lignes.map((ligne, j) => (
+                    <span key={j}>
+                      {j > 0 && <br />}
+                      {ligne}
+                    </span>
+                  ))}
+                </p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 4. Pourquoi c'est sûr */}
-      <section aria-labelledby="titre-garanties" className={`${conteneur} py-16 sm:py-24`}>
-        <EnTeteSection id="titre-garanties" surTitre="Confiance" titre="Pourquoi c’est sûr" />
-        <ul role="list" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {garanties.map(({ Icone, titre, texte }) => (
-            <li key={titre} className="rounded-2xl bg-carte p-6">
-              <span className="flex size-12 items-center justify-center rounded-xl bg-white text-vert-fonce">
-                <Icone aria-hidden="true" className="size-6" />
+      {/* Spécialités (data/categories.ts) */}
+      <section
+        id="specialites"
+        aria-labelledby="titre-specialites"
+        className={`${conteneur} py-12`}
+      >
+        <EnTeteSection
+          id="titre-specialites"
+          titre="Explore par spécialité"
+          voirTout={<VoirTout libelle="Voir tout" precision="toutes les spécialités" />}
+        />
+        <ul role="list" className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {specialites.map((categorie) => (
+            <CarteCategorie key={categorie.slug} categorie={categorie} />
+          ))}
+        </ul>
+      </section>
+
+      {/* Modes de retrait */}
+      <section aria-labelledby="titre-retrait" className="bg-white pt-12">
+        <div className={conteneur}>
+          <h2 id="titre-retrait" className={titreSection}>
+            Récupère près de chez toi le matos dont tu as besoin
+          </h2>
+        </div>
+        <ul role="list" className="mt-5 grid sm:grid-cols-3">
+          {modesDeRetrait.map(({ libelle, fond }) => (
+            <li
+              key={libelle}
+              className={`flex h-40 items-center justify-center px-4 sm:h-[220px] lg:h-[279px] ${fond}`}
+            >
+              <span className="bg-jaune px-4 py-1.5 text-center text-xl leading-8 font-medium text-encre lg:text-2xl">
+                {libelle}
               </span>
-              <h3 className="mt-4 text-lg font-semibold text-encre">{titre}</h3>
-              <p className="mt-2 text-gris-vert">{texte}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* 5. Appel final */}
-      <section aria-labelledby="titre-appel" className="sur-fond-fonce bg-vert-fonce text-white">
-        <div className={`${conteneur} py-16 text-center sm:py-24`}>
-          <h2
-            id="titre-appel"
-            className="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
-          >
-            Du matériel qui dort dans un placard&nbsp;?
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-pretty text-vert-pale">
-            Mets-le en location et rentabilise-le, ou trouve ce qu’il te faut pour ce semestre.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-            <TallyLink intent="louer" className={boutonPrincipalInverse}>
-              Je veux louer ou acheter
-            </TallyLink>
-            <TallyLink intent="proposer" className={boutonSecondaireInverse}>
-              Je mets mon matériel en location
-            </TallyLink>
-          </div>
-          {OFFRE_LANCEMENT && (
-            <p className="mx-auto mt-8 flex w-fit max-w-xl items-start gap-2 rounded-xl bg-white/10 px-4 py-3 text-left font-medium sm:items-center">
-              <Gift aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-vert-clair sm:mt-0" />
-              {OFFRE_LANCEMENT}
+      {/* Bandeau final */}
+      <section
+        aria-labelledby="titre-appel"
+        className="sur-fond-fonce mt-16 bg-black text-white lg:mt-[94px]"
+      >
+        <div
+          className={`${conteneur} flex flex-col items-start gap-6 py-12 lg:grid lg:grid-cols-[718px_auto] lg:items-center lg:gap-0 lg:pt-[54px] lg:pb-[42px]`}
+        >
+          <div>
+            <h2 id="titre-appel" className="text-xl leading-8 font-extrabold lg:text-2xl">
+              Du matériel qui dort dans un placard&nbsp;?
+            </h2>
+            <p className="mt-2 text-xs leading-5 text-[#bdbdbd]">
+              Dépose une annonce pour le vendre ou le louer.
             </p>
-          )}
+          </div>
+          <TallyLink
+            intent="proposer"
+            className={`${boutonBlanc} min-h-[42px] text-xs lg:justify-self-start`}
+          >
+            Déposer une annonce
+          </TallyLink>
         </div>
       </section>
     </>

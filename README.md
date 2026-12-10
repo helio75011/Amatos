@@ -1,6 +1,6 @@
 # AMATOS · landing page
 
-Landing page du test AMATOS (Challenge Lean Startup MyDigitalSchool 2026).
+Landing page du test AMATOS (Challenge Lean Startup MyDigitalSchool 2026), d'après la maquette Figma « Maquette Amatos ».
 Next.js (App Router), TypeScript, Tailwind CSS. Pas de back-end : les formulaires sont gérés par Tally.
 
 ## Lancer en local
@@ -15,28 +15,36 @@ Avant de mettre en ligne : `npm run build` doit passer sans erreur.
 
 ## Variable d'environnement
 
-| Variable                | Exemple                     | Rôle                                         |
-| ----------------------- | --------------------------- | -------------------------------------------- |
-| `NEXT_PUBLIC_TALLY_URL` | `https://tally.so/r/XXXXXX` | Formulaire ouvert par tous les boutons       |
+| Variable                | Exemple                     | Rôle                                   |
+| ----------------------- | --------------------------- | -------------------------------------- |
+| `NEXT_PUBLIC_TALLY_URL` | `https://tally.so/r/XXXXXX` | Formulaire ouvert par tous les boutons |
 
 La valeur est intégrée au moment du build : après l'avoir changée sur Vercel, redéploie.
 
-Chaque bouton ouvre le formulaire dans un nouvel onglet avec trois paramètres. Dans Tally, crée trois **champs cachés** (bloc « Hidden fields ») nommés exactement :
+## Le formulaire Tally
 
-- `intent` : `louer` (« Je veux louer ou acheter »), `proposer` (« Je mets mon matériel en location ») ou `reserver` (« Je réserve ») ;
-- `item` : l'identifiant de l'annonce réservée ;
-- `src` : le canal d'arrivée (`promo`, `insta`, `bde`… ou `direct`).
+Tous les boutons, cartes et liens d'action ouvrent le même formulaire dans un nouvel onglet, avec des paramètres dans l'URL. Dans Tally, crée ces **champs cachés** (bloc « Hidden fields »), avec exactement ces noms :
+
+| Champ       | Valeurs                                                                                                          |
+| ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| `intent`    | `louer` (catégories, spécialités, « Voir tout », recherche, « Je suis étudiant »), `proposer` (« Déposer une annonce », « Je ne suis pas étudiant »), `reserver` (clic sur une annonce) |
+| `item`      | identifiant de l'annonce cliquée (avec `reserver`)                                                               |
+| `categorie` | catégorie ou spécialité cliquée : `medecine`, `photo-video`…                                                     |
+| `profil`    | bouton de l'en-tête : `etudiant` ou `non-etudiant`                                                               |
+| `recherche` | texte tapé dans « Rechercher un produit »                                                                        |
+| `src`       | canal d'arrivée : `promo`, `insta`, `bde`… ou `direct`                                                           |
 
 Champs visibles à prévoir : prénom, e-mail, école, demande (ce sont ceux annoncés sur la page `/donnees`).
 
-## Modifier les annonces
+## Modifier le contenu
 
-Tout est dans `data/annonces.ts` : une annonce = un bloc `{ … }` avec `id`, `titre`, `type` (`"Location"` ou `"Vente"`), `prix`, `unite` (`"/ jour"`, `"/ semestre"`, rien pour une vente), `lieu` et `image`.
-
-- `id` : unique, sans espace ni accent. Il est envoyé à Tally (`item=…`).
-- Photo : dépose le fichier dans `public/annonces/` (ex. `public/annonces/canon.jpg`) et écris `image: "/annonces/canon.jpg"`. Sans image, ou si le fichier est introuvable, l'image par défaut s'affiche.
-
-L'offre de lancement et l'e-mail de contact sont dans `data/site.ts`.
+- **Annonces** : `data/annonces.ts`. Une annonce = un bloc `{ … }` avec `id`, `titre`, `type` (`"Location"` ou `"Vente"`), `prix`, `unite` (`"/ mois"`, `"/ jour"`… rien pour une vente), `lieu`, `niveau` (facultatif) et `image`.
+  - `id` : unique, sans espace ni accent. Il est envoyé à Tally (`item=…`).
+  - Photo : dépose le fichier dans `public/annonces/` (ex. `public/annonces/canon.jpg`) et écris `image: "/annonces/canon.jpg"`. Sans image, ou si le fichier est introuvable, l'image par défaut s'affiche.
+- **Catégories et spécialités** : `data/categories.ts` (menu sous l'en-tête, « De quel matos… », « Explore par spécialité »).
+- **Réglages** : `data/site.ts` : e-mail de l'équipe, liens Instagram / TikTok / WhatsApp / Discord (un réseau sans lien n'est pas affiché), photo facultative de l'en-tête.
+- **Logo** : provisoire, en texte. Exporte le logo de Figma en SVG dans `public/logo.svg`, puis suis l'indication en haut de `components/Logo.tsx`.
+- Pages annexes : `/donnees` (utilisation des données) et `/mentions-legales` (éditeur, hébergeur, conditions d'utilisation).
 
 ## Déployer sur Vercel
 

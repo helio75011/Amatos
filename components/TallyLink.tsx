@@ -1,54 +1,33 @@
-"use client";
-
-import { Suspense, type ReactNode } from "react";
-import { useSearchParams } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
-import { buildTallyUrl, type TallyIntent } from "@/lib/tally";
+import type { ReactNode } from "react";
+import { buildTallyUrl, type TallyIntent, type TallyParams } from "@/lib/tally";
 
 type TallyLinkProps = {
   intent: TallyIntent;
   /** Identifiant de l'annonce, pour intent="reserver". */
   item?: string;
+  /** Paramètres en plus (catégorie, profil). */
+  params?: TallyParams;
   className?: string;
   children: ReactNode;
 };
 
 /**
- * Bouton qui ouvre le formulaire Tally dans un nouvel onglet.
+ * Lien qui ouvre le formulaire Tally dans un nouvel onglet.
  *
- * Il lit le canal d'arrivée dans l'URL de la page (?src=insta…) et le transmet à Tally.
- * La page reste générée en statique : le HTML contient le lien avec src=direct
- * (le repli du Suspense), remplacé dans le navigateur par le lien avec le vrai src.
+ * Il est généré en statique avec src=direct. Dans le navigateur, le composant <SrcTally />
+ * (une seule fois, dans le layout) remplace src par le canal de la visite (?src=insta…)
+ * sur tous les liens marqués data-tally.
  */
-export function TallyLink(props: TallyLinkProps) {
-  return (
-    <Suspense fallback={<LienTally {...props} />}>
-      <LienTallyAvecSrc {...props} />
-    </Suspense>
-  );
-}
-
-function LienTallyAvecSrc(props: TallyLinkProps) {
-  const src = useSearchParams().get("src");
-  return <LienTally {...props} src={src} />;
-}
-
-function LienTally({
-  intent,
-  item,
-  className,
-  children,
-  src,
-}: TallyLinkProps & { src?: string | null }) {
+export function TallyLink({ intent, item, params, className, children }: TallyLinkProps) {
   return (
     <a
-      href={buildTallyUrl(intent, item, src)}
+      href={buildTallyUrl(intent, item, params)}
+      data-tally=""
       target="_blank"
       rel="noopener noreferrer"
       className={className}
     >
       {children}
-      <ArrowUpRight aria-hidden="true" className="size-4.5 shrink-0" />
       <span className="sr-only"> (nouvel onglet)</span>
     </a>
   );

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Icône utilisée quand on ajoute le site à l'écran d'accueil d'un iPhone.
+// Icône utilisée quand on ajoute le site à l'écran d'accueil d'un iPhone (même dessin que app/icon.svg).
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
@@ -15,15 +15,15 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#1B4332",
+          background: "#5F1A3B",
         }}
       >
         <svg width="180" height="180" viewBox="0 0 64 64">
-          <path
-            fill="#FFFFFF"
-            fillRule="evenodd"
-            d="M13 51 27.5 13h9L51 51h-8.6l-3-8H24.6l-3 8ZM27.3 36h9.4L32 23.8Z"
-          />
+          <g stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round">
+            <path d="M32 15v34" />
+            <path d="m17.28 23.5 29.44 17" />
+            <path d="m17.28 40.5 29.44-17" />
+          </g>
         </svg>
       </div>
     ),

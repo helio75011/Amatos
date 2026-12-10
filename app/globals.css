@@ -4,23 +4,28 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Identité visuelle AMATOS (la même que le pitch) */
+/* Couleurs de la maquette Figma « Maquette Amatos » */
 @theme {
-  --color-vert-fonce: #1b4332; /* titres, boutons principaux, bandeaux */
-  --color-vert-moyen: #2d6a4f; /* sur-titres, liens */
-  --color-vert-clair: #52b788; /* accents décoratifs : trop clair pour du texte sur fond clair */
-  --color-vert-pale: #d8f3dc; /* texte secondaire sur le bandeau vert foncé */
-  --color-carte: #e3f1e8; /* fond des cartes */
-  --color-fond: #f7faf8; /* fond de page */
-  --color-encre: #1b1b1b; /* texte */
-  /* Texte secondaire : #6B7F75 légèrement assombri pour atteindre le contraste AA (4,5:1). */
-  --color-gris-vert: #56695f;
+  --color-prune: #5f1a3b; /* logo, boutons, numéros des étapes */
+  --color-prune-fonce: #47122c; /* survol des boutons prune */
+  --color-fond: #fcfcf9; /* fond de page */
+  --color-encre: #0a0a0a; /* texte, contours des cartes, bandeau final */
+  --color-gris-texte: #4f4f4f; /* texte secondaire (contraste AA sur tous les fonds clairs) */
+  --color-ligne: #e6e5e0; /* filets de séparation */
+  --color-gris-bande: #f5f5f5; /* bande « Comment ça marche ? » */
+  --color-gris-vignette: #e5e5e5; /* fonds d'icônes et d'illustrations */
+  --color-vente: #97a8f4; /* badge « Vente » */
+  --color-location: #f5e8cc; /* badge « Location » */
+  --color-jaune: #e7ab00; /* étiquettes « Récupère près de chez toi » */
+  --color-panneau-clair: #e4dfdf;
+  --color-panneau-blanc: #f9f9f9;
+  --color-panneau-fonce: #605757;
 }
 
 @layer base {
-  /* Focus clavier bien visible sur tous les liens et boutons */
+  /* Focus clavier bien visible sur tous les liens, boutons et champs */
   :focus-visible {
-    outline: 3px solid var(--color-vert-moyen);
+    outline: 3px solid var(--color-prune);
     outline-offset: 3px;
   }
 

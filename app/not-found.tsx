@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { boutonPrincipal } from "@/components/boutons";
+import { boutonPrune, conteneur } from "@/components/styles";
 
 export const metadata: Metadata = {
   title: "Page introuvable",
@@ -8,12 +8,12 @@ export const metadata: Metadata = {
 
 export default function PageIntrouvable() {
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pt-6 pb-16 sm:px-6 sm:pt-10 sm:pb-24">
-      <h1 className="text-3xl font-bold tracking-tight text-vert-fonce sm:text-4xl">
+    <div className={`${conteneur} pt-10 pb-16 sm:pt-14 sm:pb-24`}>
+      <h1 className="text-3xl font-bold tracking-[-0.02em] text-encre sm:text-4xl">
         Page introuvable
       </h1>
-      <p className="mt-4 text-lg text-gris-vert">Cette page n’existe pas ou a été déplacée.</p>
-      <Link href="/" className={`${boutonPrincipal} mt-8`}>
+      <p className="mt-4 text-base text-gris-texte">Cette page n’existe pas ou a été déplacée.</p>
+      <Link href="/" className={`${boutonPrune} mt-8 min-h-11 px-6 text-sm`}>
         Retour à l’accueil
       </Link>
     </div>
